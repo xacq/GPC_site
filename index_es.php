@@ -79,7 +79,7 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=20261207-5" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261208-11" rel="stylesheet">
 
   <style>
     .index-page .main {
@@ -969,9 +969,12 @@
   <main id="main-content" class="main" tabindex="-1">
 
     <!-- Sección Hero -->
-    <section id="hero" class="hero section dark-background hero-landing">
+    <section id="hero" class="hero section dark-background hero-landing hero-system">
 
-      <img src="assets/img/hero-bg.jpg" alt="Fondo de productos digitales de Green PC" width="1920" height="1280" data-aos="fade-in" fetchpriority="high" decoding="async">
+      <div class="hero-system-background" aria-hidden="true">
+        <span class="hero-background-atom"></span><i></i>
+        <span class="hero-background-burst"><b></b><b></b><b></b><b></b><b></b><b></b></span>
+      </div>
 
       <div class="container">
         <div class="row align-items-center gy-5">
@@ -999,15 +1002,16 @@
             </div>
           </div>
           <div class="col-lg-5" data-aos="fade-up" data-aos-delay="180">
-            <aside class="hero-focus-card">
-              <span class="hero-focus-label">Tres capacidades conectadas</span>
-              <h3>Tecnología diseñada para crear valor y reducir riesgos.</h3>
-              <p>Unimos desarrollo, IA y ciberseguridad en un solo modelo de trabajo para que la innovación sea útil, mantenible y protegida.</p>
-              <ul>
-                <li><i class="bi bi-code-slash"></i><span>Software y plataformas a medida para flujos operativos reales.</span></li>
-                <li><i class="bi bi-robot"></i><span>Asistentes y automatizaciones con IA que potencian equipos y eliminan tareas repetitivas.</span></li>
-                <li><i class="bi bi-shield-check"></i><span>Revisión, endurecimiento y desarrollo con privacidad y seguridad desde el inicio.</span></li>
-              </ul>
+            <aside class="hero-system-visual" aria-label="Construir, automatizar y proteger con Green PC">
+              <span class="hero-system-status"><i></i> Sistema operativo Green PC</span>
+              <div class="hero-system-core" aria-hidden="true"><span>GPC</span><i></i></div>
+              <div class="hero-system-atom" aria-hidden="true">
+                <span class="hero-atom-orbit hero-atom-orbit--one"><i></i></span>
+                <span class="hero-atom-orbit hero-atom-orbit--two"><i></i></span>
+              </div>
+              <div class="hero-system-module hero-system-module--build"><span>01 · BUILD</span><strong>Productos digitales</strong><small>Arquitectura · UX · Código</small></div>
+              <div class="hero-system-module hero-system-module--automate"><span>02 · AUTOMATE</span><strong>IA aplicada</strong><small>Agentes · Datos · Flujos</small></div>
+              <div class="hero-system-module hero-system-module--secure"><span>03 · SECURE</span><strong>Ciberseguridad</strong><small>Revisar · Fortalecer · Proteger</small></div>
             </aside>
           </div>
         </div>
@@ -1020,11 +1024,11 @@
     <section id="project-navigator" class="project-navigator section" aria-labelledby="project-navigator-title" data-chapter="01">
       <span class="section-chapter" aria-hidden="true"><strong>01</strong><i></i></span>
       <div class="container">
-        <div class="project-navigator-shell" data-project-navigator data-aos="fade-up">
+        <div class="project-navigator-shell" data-project-navigator data-route-duration="3000" data-aos="fade-up">
           <div class="project-navigator-intro">
             <span class="project-navigator-kicker"><i class="bi bi-signpost-split"></i> Empieza por tu prioridad</span>
             <h2 id="project-navigator-title">¿Qué necesitas impulsar?</h2>
-            <p>Elige el resultado que buscas. Te mostraremos la ruta, capacidades y próximo paso más relevantes.</p>
+            <p>Observa cada ruta avanzar automáticamente y compara las capacidades y el próximo paso más relevantes para tu objetivo.</p>
 
             <div class="project-route-tabs" role="tablist" aria-label="Prioridades del proyecto">
               <button id="route-build-tab" class="project-route-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="route-build-panel" tabindex="0" data-route-tab="build">
@@ -1042,7 +1046,7 @@
             </div>
           </div>
 
-          <div class="project-route-content">
+          <div class="project-route-content" aria-roledescription="carrusel" aria-label="Rutas para construir, automatizar y proteger">
             <article id="route-build-panel" class="project-route-panel" role="tabpanel" aria-labelledby="route-build-tab" data-route-panel="build">
               <span class="project-route-number">01 / Ingeniería de producto</span>
               <h3>Lanza un producto digital que encaje con la operación.</h3>
@@ -1095,9 +1099,22 @@
     <!-- Sección de Servicios -->
     <section id="services" class="services section" data-chapter="02">
       <span class="section-chapter" aria-hidden="true"><strong>02</strong><i></i></span>
+      <div class="services-motion-field" aria-hidden="true">
+        <span class="services-motion-grid"></span>
+        <span class="services-aurora services-aurora--one"></span>
+        <span class="services-aurora services-aurora--two"></span>
+        <span class="services-aurora services-aurora--three"></span>
+        <span class="services-scan"></span>
+        <span class="services-orbit services-orbit--one"></span>
+        <span class="services-orbit services-orbit--two"></span>
+        <i class="services-node services-node--one"></i>
+        <i class="services-node services-node--two"></i>
+        <i class="services-node services-node--three"></i>
+        <i class="services-node services-node--four"></i>
+      </div>
 
       <!-- Título de la Sección -->
-      <div class="container section-title" data-aos="fade-up">
+      <div class="container section-title">
         <h2>DESARROLLO, IA Y CIBERSEGURIDAD</h2>
         <p>Desarrollo, IA y seguridad. Un solo aliado tecnológico.</p>
       </div><!-- Fin del Título de la Sección -->
@@ -1238,7 +1255,7 @@
       <span class="section-chapter" aria-hidden="true"><strong>03</strong><i></i></span>
 
       <!-- Título de la Sección -->
-      <div class="container section-title" data-aos="fade-up">
+      <div class="container section-title">
         <h2>TRABAJO SELECCIONADO</h2>
         <p>Software e IA para organizaciones reales</p>
       </div><!-- Fin del Título de la Sección -->
@@ -1540,14 +1557,15 @@
 
     <!-- Explorador de Tecnologías -->
     <section id="clients" class="technology-explorer section" aria-labelledby="technology-title" data-chapter="05">
+
       <span class="section-chapter" aria-hidden="true"><strong>05</strong><i></i></span>
-      <div class="container section-title" data-aos="fade-up">
+      <div class="container section-title">
         <h2>TECNOLOGÍA CON PROPÓSITO</h2>
         <p id="technology-title">El stack correcto para cada resultado</p>
       </div>
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="technology-shell" data-technology-explorer>
+      <div class="container">
+        <div class="technology-shell" data-technology-explorer data-technology-duration="3000">
           <div class="technology-tabs" role="tablist" aria-label="Áreas tecnológicas">
             <button id="tech-development-tab" class="technology-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tech-development-panel" tabindex="0" data-technology-tab="development">
               <span>01</span><i class="bi bi-code-square"></i><strong>Desarrollo</strong><small>Productos y plataformas</small>
@@ -1560,7 +1578,7 @@
             </button>
           </div>
 
-          <div class="technology-panels">
+          <div class="technology-panels" aria-roledescription="carrusel" aria-label="Áreas tecnológicas de desarrollo, IA y ciberseguridad">
             <article id="tech-development-panel" class="technology-panel" role="tabpanel" aria-labelledby="tech-development-tab" data-technology-panel="development">
               <div class="technology-panel-heading">
                 <span>Ingeniería de producto</span>
@@ -1611,7 +1629,13 @@
 <section id="contact" class="call-to-action section dark-background" data-chapter="06">
   <span class="section-chapter" aria-hidden="true"><strong>06</strong><i></i></span>
 
-  <img src="assets/img/cta-bg.jpg" alt="Fondo de la sección de contacto de Green PC" loading="lazy" decoding="async">
+  <div class="cta-visual" aria-hidden="true">
+    <span class="cta-visual-grid"></span>
+    <span class="cta-visual-orbit cta-visual-orbit--outer"><i></i></span>
+    <span class="cta-visual-orbit cta-visual-orbit--middle"><i></i></span>
+    <span class="cta-visual-orbit cta-visual-orbit--inner"><i></i></span>
+    <span class="cta-visual-core"></span>
+  </div>
 
   <div class="container">
     <div class="cta-panel cta-panel--focused">

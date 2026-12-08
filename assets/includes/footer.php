@@ -87,7 +87,7 @@
 <?php endif; ?>
 
 <!-- Main JS File -->
-<script src="assets/js/main.js?v=20261207-5"></script>
+<script src="assets/js/main.js?v=20261208-8"></script>
 
 </body>
 

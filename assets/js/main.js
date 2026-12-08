@@ -25,9 +25,108 @@
   document.querySelectorAll('[data-project-navigator]').forEach(navigator => {
     const tabs = Array.from(navigator.querySelectorAll('[data-route-tab]'));
     const panels = Array.from(navigator.querySelectorAll('[data-route-panel]'));
+    const previousButton = navigator.querySelector('[data-route-previous]');
+    const nextButton = navigator.querySelector('[data-route-next]');
+    const toggleButton = navigator.querySelector('[data-route-toggle]');
+    const counter = navigator.querySelector('[data-route-counter]');
+    const progress = navigator.querySelector('[data-route-progress]');
+    const routeContent = navigator.querySelector('.project-route-content');
+    const navigatorSection = navigator.closest('.project-navigator') || navigator;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const routeDuration = Number(navigator.dataset.routeDuration) || 6500;
+    const pauseReasons = new Set();
+    let currentIndex = Math.max(tabs.findIndex(tab => tab.classList.contains('is-active')), 0);
+    let progressAnimation = null;
+    let routeTimer = null;
+    let manuallyPaused = reducedMotion;
 
-    function activateRoute(activeTab, moveFocus = false) {
+    function formatRouteNumber(value) {
+      return String(value).padStart(2, '0');
+    }
+
+    function cancelProgress() {
+      if (progressAnimation) {
+        progressAnimation.cancel();
+        progressAnimation = null;
+      }
+      if (routeTimer) {
+        window.clearTimeout(routeTimer);
+        routeTimer = null;
+      }
+    }
+
+    function autoplayIsPaused() {
+      return manuallyPaused || reducedMotion || pauseReasons.size > 0;
+    }
+
+    function updateToggleButton() {
+      if (!toggleButton) return;
+      const icon = toggleButton.querySelector('i');
+      toggleButton.setAttribute('aria-pressed', String(manuallyPaused));
+      toggleButton.setAttribute('aria-label', manuallyPaused ? navigator.dataset.routePlayLabel : navigator.dataset.routePauseLabel);
+      icon?.classList.toggle('bi-play-fill', manuallyPaused);
+      icon?.classList.toggle('bi-pause-fill', !manuallyPaused);
+      navigator.classList.toggle('is-route-paused', autoplayIsPaused());
+    }
+
+    function startProgress() {
+      cancelProgress();
+
+      if (autoplayIsPaused()) {
+        if (progress) progress.style.transform = reducedMotion ? 'scaleX(1)' : 'scaleX(0)';
+        updateToggleButton();
+        return;
+      }
+
+      if (!progress) {
+        routeTimer = window.setTimeout(() => {
+          routeTimer = null;
+          activateRouteByIndex(currentIndex + 1);
+        }, routeDuration);
+        updateToggleButton();
+        return;
+      }
+
+      progressAnimation = progress.animate(
+        [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+        { duration: routeDuration, easing: 'linear', fill: 'forwards' }
+      );
+      progressAnimation.onfinish = () => {
+        progressAnimation = null;
+        activateRouteByIndex(currentIndex + 1);
+      };
+      updateToggleButton();
+    }
+
+    function pauseProgress(reason) {
+      pauseReasons.add(reason);
+      if (progressAnimation) {
+        progressAnimation.pause();
+      } else if (routeTimer) {
+        window.clearTimeout(routeTimer);
+        routeTimer = null;
+      }
+      updateToggleButton();
+    }
+
+    function resumeProgress(reason) {
+      pauseReasons.delete(reason);
+      if (autoplayIsPaused()) {
+        updateToggleButton();
+        return;
+      }
+
+      if (progressAnimation) {
+        progressAnimation.play();
+      } else {
+        startProgress();
+      }
+      updateToggleButton();
+    }
+
+    function activateRoute(activeTab, moveFocus = false, announce = false) {
       const route = activeTab.dataset.routeTab;
+      currentIndex = tabs.indexOf(activeTab);
 
       tabs.forEach(tab => {
         const isActive = tab === activeTab;
@@ -40,11 +139,20 @@
         panel.hidden = panel.dataset.routePanel !== route;
       });
 
+      if (counter) counter.textContent = `${formatRouteNumber(currentIndex + 1)} / ${formatRouteNumber(tabs.length)}`;
+      if (routeContent) routeContent.setAttribute('aria-live', announce ? 'polite' : 'off');
+
       if (moveFocus) activeTab.focus();
+      startProgress();
+    }
+
+    function activateRouteByIndex(index, moveFocus = false, announce = false) {
+      const normalizedIndex = (index + tabs.length) % tabs.length;
+      activateRoute(tabs[normalizedIndex], moveFocus, announce);
     }
 
     tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => activateRoute(tab));
+      tab.addEventListener('click', () => activateRoute(tab, false, true));
       tab.addEventListener('keydown', event => {
         let nextIndex = null;
         if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % tabs.length;
@@ -54,9 +162,60 @@
         if (nextIndex === null) return;
 
         event.preventDefault();
-        activateRoute(tabs[nextIndex], true);
+        activateRouteByIndex(nextIndex, true, true);
       });
     });
+
+    previousButton?.addEventListener('click', () => activateRouteByIndex(currentIndex - 1, false, true));
+    nextButton?.addEventListener('click', () => activateRouteByIndex(currentIndex + 1, false, true));
+
+    toggleButton?.addEventListener('click', () => {
+      manuallyPaused = !manuallyPaused;
+      if (manuallyPaused) {
+        progressAnimation?.pause();
+      } else if (progressAnimation) {
+        progressAnimation.play();
+      } else {
+        startProgress();
+      }
+      updateToggleButton();
+    });
+
+    navigator.addEventListener('mouseenter', () => pauseProgress('pointer'));
+    navigator.addEventListener('mouseleave', () => resumeProgress('pointer'));
+    navigator.addEventListener('focusin', () => pauseProgress('focus'));
+    navigator.addEventListener('focusout', event => {
+      if (!navigator.contains(event.relatedTarget)) resumeProgress('focus');
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pauseProgress('visibility');
+      else resumeProgress('visibility');
+    });
+
+    let routeVisibilityFrame = null;
+
+    function syncRouteVisibility() {
+      const bounds = navigator.getBoundingClientRect();
+      const visibleHeight = Math.max(0, Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0));
+      const isVisible = visibleHeight >= Math.min(bounds.height * 0.28, window.innerHeight * 0.28);
+      navigatorSection.classList.toggle('is-in-view', isVisible);
+      if (isVisible) resumeProgress('viewport');
+      else pauseProgress('viewport');
+      routeVisibilityFrame = null;
+    }
+
+    function requestRouteVisibilitySync() {
+      if (routeVisibilityFrame === null) routeVisibilityFrame = window.requestAnimationFrame(syncRouteVisibility);
+    }
+
+    pauseReasons.add('viewport');
+    syncRouteVisibility();
+    document.addEventListener('scroll', requestRouteVisibilitySync, { passive: true });
+    window.addEventListener('resize', requestRouteVisibilitySync, { passive: true });
+
+    if (reducedMotion && toggleButton) toggleButton.disabled = true;
+    activateRouteByIndex(currentIndex);
   });
 
   /**
@@ -155,9 +314,35 @@
   document.querySelectorAll('[data-technology-explorer]').forEach(explorer => {
     const tabs = Array.from(explorer.querySelectorAll('[data-technology-tab]'));
     const panels = Array.from(explorer.querySelectorAll('[data-technology-panel]'));
+    const explorerSection = explorer.closest('.technology-explorer') || explorer;
+    const technologyDuration = Number(explorer.dataset.technologyDuration) || 3000;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pauseReasons = new Set();
+    let currentIndex = Math.max(tabs.findIndex(tab => tab.classList.contains('is-active')), 0);
+    let technologyTimer = null;
+
+    function cancelTechnologyTimer() {
+      if (!technologyTimer) return;
+      window.clearTimeout(technologyTimer);
+      technologyTimer = null;
+    }
+
+    function technologyIsPaused() {
+      return reducedMotion || pauseReasons.size > 0;
+    }
+
+    function scheduleTechnologyChange() {
+      cancelTechnologyTimer();
+      if (technologyIsPaused()) return;
+      technologyTimer = window.setTimeout(() => {
+        technologyTimer = null;
+        activateTechnologyByIndex(currentIndex + 1);
+      }, technologyDuration);
+    }
 
     function activateTechnology(activeTab, moveFocus = false) {
       const technology = activeTab.dataset.technologyTab;
+      currentIndex = tabs.indexOf(activeTab);
       tabs.forEach(tab => {
         const isActive = tab === activeTab;
         tab.classList.toggle('is-active', isActive);
@@ -168,6 +353,22 @@
         panel.hidden = panel.dataset.technologyPanel !== technology;
       });
       if (moveFocus) activeTab.focus();
+      scheduleTechnologyChange();
+    }
+
+    function activateTechnologyByIndex(index, moveFocus = false) {
+      const normalizedIndex = (index + tabs.length) % tabs.length;
+      activateTechnology(tabs[normalizedIndex], moveFocus);
+    }
+
+    function pauseTechnology(reason) {
+      pauseReasons.add(reason);
+      cancelTechnologyTimer();
+    }
+
+    function resumeTechnology(reason) {
+      pauseReasons.delete(reason);
+      scheduleTechnologyChange();
     }
 
     tabs.forEach((tab, index) => {
@@ -180,9 +381,41 @@
         if (event.key === 'End') nextIndex = tabs.length - 1;
         if (nextIndex === null) return;
         event.preventDefault();
-        activateTechnology(tabs[nextIndex], true);
+        activateTechnologyByIndex(nextIndex, true);
       });
     });
+
+    explorer.addEventListener('mouseenter', () => pauseTechnology('pointer'));
+    explorer.addEventListener('mouseleave', () => resumeTechnology('pointer'));
+    explorer.addEventListener('focusin', () => pauseTechnology('focus'));
+    explorer.addEventListener('focusout', event => {
+      if (!explorer.contains(event.relatedTarget)) resumeTechnology('focus');
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pauseTechnology('visibility');
+      else resumeTechnology('visibility');
+    });
+
+    let technologyVisibilityFrame = null;
+    function syncTechnologyVisibility() {
+      const bounds = explorerSection.getBoundingClientRect();
+      const visibleHeight = Math.max(0, Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0));
+      const isVisible = visibleHeight >= Math.min(bounds.height * 0.25, window.innerHeight * 0.25);
+      if (isVisible) resumeTechnology('viewport');
+      else pauseTechnology('viewport');
+      technologyVisibilityFrame = null;
+    }
+
+    function requestTechnologyVisibilitySync() {
+      if (technologyVisibilityFrame === null) technologyVisibilityFrame = window.requestAnimationFrame(syncTechnologyVisibility);
+    }
+
+    pauseReasons.add('viewport');
+    syncTechnologyVisibility();
+    document.addEventListener('scroll', requestTechnologyVisibilitySync, { passive: true });
+    window.addEventListener('resize', requestTechnologyVisibilitySync, { passive: true });
+    activateTechnologyByIndex(currentIndex);
   });
 
   /**

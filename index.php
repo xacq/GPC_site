@@ -79,7 +79,7 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=20261207-5" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261208-11" rel="stylesheet">
 
   <style>
     .index-page .main {
@@ -969,9 +969,12 @@
   <main id="main-content" class="main" tabindex="-1">
 
     <!-- Hero Section -->
-    <section id="hero" class="hero section dark-background hero-landing">
+    <section id="hero" class="hero section dark-background hero-landing hero-system">
 
-      <img src="assets/img/hero-bg.jpg" alt="Digital product background for Green PC" width="1920" height="1280" data-aos="fade-in" fetchpriority="high" decoding="async">
+      <div class="hero-system-background" aria-hidden="true">
+        <span class="hero-background-atom"></span><i></i>
+        <span class="hero-background-burst"><b></b><b></b><b></b><b></b><b></b><b></b></span>
+      </div>
 
       <div class="container">
         <div class="row align-items-center gy-5">
@@ -999,15 +1002,16 @@
             </div>
           </div>
           <div class="col-lg-5" data-aos="fade-up" data-aos-delay="180">
-            <aside class="hero-focus-card">
-              <span class="hero-focus-label">Three connected capabilities</span>
-              <h3>Technology designed to create value and reduce risk.</h3>
-              <p>We bring development, AI and cybersecurity into one delivery model so innovation remains useful, maintainable and protected.</p>
-              <ul>
-                <li><i class="bi bi-code-slash"></i><span>Custom software and platforms aligned with real operational workflows.</span></li>
-                <li><i class="bi bi-robot"></i><span>AI assistants and automation that augment teams and remove repetitive work.</span></li>
-                <li><i class="bi bi-shield-check"></i><span>Security reviews, hardening and privacy-aware engineering from the start.</span></li>
-              </ul>
+            <aside class="hero-system-visual" aria-label="Build, automate and secure with Green PC">
+              <span class="hero-system-status"><i></i> Green PC operating system</span>
+              <div class="hero-system-core" aria-hidden="true"><span>GPC</span><i></i></div>
+              <div class="hero-system-atom" aria-hidden="true">
+                <span class="hero-atom-orbit hero-atom-orbit--one"><i></i></span>
+                <span class="hero-atom-orbit hero-atom-orbit--two"><i></i></span>
+              </div>
+              <div class="hero-system-module hero-system-module--build"><span>01 · BUILD</span><strong>Digital products</strong><small>Architecture · UX · Code</small></div>
+              <div class="hero-system-module hero-system-module--automate"><span>02 · AUTOMATE</span><strong>Applied AI</strong><small>Agents · Data · Workflows</small></div>
+              <div class="hero-system-module hero-system-module--secure"><span>03 · SECURE</span><strong>Cybersecurity</strong><small>Review · Harden · Protect</small></div>
             </aside>
           </div>
         </div>
@@ -1020,11 +1024,11 @@
     <section id="project-navigator" class="project-navigator section" aria-labelledby="project-navigator-title" data-chapter="01">
       <span class="section-chapter" aria-hidden="true"><strong>01</strong><i></i></span>
       <div class="container">
-        <div class="project-navigator-shell" data-project-navigator data-aos="fade-up">
+        <div class="project-navigator-shell" data-project-navigator data-route-duration="3000" data-aos="fade-up">
           <div class="project-navigator-intro">
             <span class="project-navigator-kicker"><i class="bi bi-signpost-split"></i> Start with your priority</span>
             <h2 id="project-navigator-title">What needs to move forward?</h2>
-            <p>Choose the outcome you need. We will show you the most relevant route, capabilities and next step.</p>
+            <p>See each route progress automatically and compare the capabilities and next step most relevant to your goal.</p>
 
             <div class="project-route-tabs" role="tablist" aria-label="Project priorities">
               <button id="route-build-tab" class="project-route-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="route-build-panel" tabindex="0" data-route-tab="build">
@@ -1042,7 +1046,7 @@
             </div>
           </div>
 
-          <div class="project-route-content">
+          <div class="project-route-content" aria-roledescription="carousel" aria-label="Build, automate and secure process routes">
             <article id="route-build-panel" class="project-route-panel" role="tabpanel" aria-labelledby="route-build-tab" data-route-panel="build">
               <span class="project-route-number">01 / Product engineering</span>
               <h3>Launch a digital product that fits the operation.</h3>
@@ -1095,6 +1099,19 @@
     <!-- Services Section -->
     <section id="services" class="services section" data-chapter="02">
       <span class="section-chapter" aria-hidden="true"><strong>02</strong><i></i></span>
+      <div class="services-motion-field" aria-hidden="true">
+        <span class="services-motion-grid"></span>
+        <span class="services-aurora services-aurora--one"></span>
+        <span class="services-aurora services-aurora--two"></span>
+        <span class="services-aurora services-aurora--three"></span>
+        <span class="services-scan"></span>
+        <span class="services-orbit services-orbit--one"></span>
+        <span class="services-orbit services-orbit--two"></span>
+        <i class="services-node services-node--one"></i>
+        <i class="services-node services-node--two"></i>
+        <i class="services-node services-node--three"></i>
+        <i class="services-node services-node--four"></i>
+      </div>
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
@@ -1542,13 +1559,13 @@
 <!-- Technology Explorer -->
 <section id="clients" class="technology-explorer section" aria-labelledby="technology-title" data-chapter="05">
   <span class="section-chapter" aria-hidden="true"><strong>05</strong><i></i></span>
-  <div class="container section-title" data-aos="fade-up">
+  <div class="container section-title">
     <h2>TECHNOLOGY, WITH A REASON</h2>
     <p id="technology-title">The right stack for each outcome</p>
   </div>
 
-  <div class="container" data-aos="fade-up" data-aos-delay="100">
-    <div class="technology-shell" data-technology-explorer>
+  <div class="container">
+    <div class="technology-shell" data-technology-explorer data-technology-duration="3000">
       <div class="technology-tabs" role="tablist" aria-label="Technology areas">
         <button id="tech-development-tab" class="technology-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tech-development-panel" tabindex="0" data-technology-tab="development">
           <span>01</span><i class="bi bi-code-square"></i><strong>Development</strong><small>Products and platforms</small>
@@ -1561,7 +1578,7 @@
         </button>
       </div>
 
-      <div class="technology-panels">
+      <div class="technology-panels" aria-roledescription="carousel" aria-label="Development, AI and cybersecurity technology areas">
         <article id="tech-development-panel" class="technology-panel" role="tabpanel" aria-labelledby="tech-development-tab" data-technology-panel="development">
           <div class="technology-panel-heading">
             <span>Product engineering</span>
@@ -1612,7 +1629,13 @@
 <section id="contact" class="call-to-action section dark-background" data-chapter="06">
   <span class="section-chapter" aria-hidden="true"><strong>06</strong><i></i></span>
 
-  <img src="assets/img/cta-bg.jpg" alt="Background for Green PC contact section" loading="lazy" decoding="async">
+  <div class="cta-visual" aria-hidden="true">
+    <span class="cta-visual-grid"></span>
+    <span class="cta-visual-orbit cta-visual-orbit--outer"><i></i></span>
+    <span class="cta-visual-orbit cta-visual-orbit--middle"><i></i></span>
+    <span class="cta-visual-orbit cta-visual-orbit--inner"><i></i></span>
+    <span class="cta-visual-core"></span>
+  </div>
 
   <div class="container">
     <div class="cta-panel cta-panel--focused">
