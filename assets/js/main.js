@@ -95,6 +95,61 @@
   }
 
   /**
+   * Desktop chapter wayfinding
+   */
+  const journeyRail = document.querySelector('[data-journey-rail]');
+  if (journeyRail) {
+    const journeyLinks = Array.from(journeyRail.querySelectorAll('[data-journey-link]'));
+    const journeySections = journeyLinks
+      .map(link => document.querySelector(link.hash))
+      .filter(Boolean);
+
+    function activateJourneyStep(sectionId) {
+      journeyLinks.forEach(link => {
+        const isActive = link.hash === `#${sectionId}`;
+        if (isActive) {
+          link.setAttribute('aria-current', 'step');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    const orderedJourneySections = journeySections
+      .slice()
+      .sort((first, second) => first.offsetTop - second.offsetTop);
+    let journeyFrame = null;
+
+    function syncJourneyStep() {
+      if (!orderedJourneySections.length) return;
+
+      const documentHeight = document.documentElement.scrollHeight;
+      const isAtDocumentEnd = window.scrollY + window.innerHeight >= documentHeight - 80;
+      let activeSection = orderedJourneySections[0];
+
+      if (isAtDocumentEnd) {
+        activeSection = orderedJourneySections[orderedJourneySections.length - 1];
+      } else {
+        const activationLine = window.innerHeight * 0.38;
+        orderedJourneySections.forEach(section => {
+          if (section.getBoundingClientRect().top <= activationLine) activeSection = section;
+        });
+      }
+
+      activateJourneyStep(activeSection.id);
+      journeyFrame = null;
+    }
+
+    function requestJourneySync() {
+      if (journeyFrame === null) journeyFrame = window.requestAnimationFrame(syncJourneyStep);
+    }
+
+    syncJourneyStep();
+    document.addEventListener('scroll', requestJourneySync, { passive: true });
+    window.addEventListener('resize', requestJourneySync, { passive: true });
+  }
+
+  /**
    * Accessible technology stack explorer
    */
   document.querySelectorAll('[data-technology-explorer]').forEach(explorer => {
@@ -204,7 +259,7 @@
     } else {
       dismissPreloader();
     }
-    window.setTimeout(dismissPreloader, 900);
+    window.setTimeout(dismissPreloader, 450);
   }
 
   /**
@@ -263,9 +318,11 @@
   /**
    * Initiate glightbox
    */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
+  if (typeof GLightbox === 'function' && document.querySelector('.glightbox')) {
+    GLightbox({
+      selector: '.glightbox'
+    });
+  }
 
   /**
    * Init isotope layout and filters
@@ -273,6 +330,7 @@
   document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
     let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
     let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
+    const defaultFilter = filter;
     let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
     const portfolioToggle = isotopeItem.querySelector('.portfolio-toggle');
 
@@ -296,11 +354,11 @@
           this.querySelector('i')?.classList.toggle('bi-arrow-down-right', !willShowAll);
 
           isotopeItem.querySelectorAll('.isotope-filters li').forEach(item => item.classList.remove('filter-active'));
-          const selectedFilter = isotopeItem.querySelector(`.isotope-filters li[data-filter="${willShowAll ? '*' : '.portfolio-featured'}"]`);
+          const selectedFilter = isotopeItem.querySelector(`.isotope-filters li[data-filter="${willShowAll ? '*' : defaultFilter}"]`);
           selectedFilter?.classList.add('filter-active');
 
           initIsotope.arrange({
-            filter: willShowAll ? '*' : '.portfolio-featured'
+            filter: willShowAll ? '*' : defaultFilter
           });
         });
       }
@@ -321,7 +379,7 @@
         }
 
         if (portfolioToggle) {
-          const isFeatured = this.getAttribute('data-filter') === '.portfolio-featured';
+          const isFeatured = this.getAttribute('data-filter') === defaultFilter;
           portfolioToggle.setAttribute('aria-expanded', isFeatured ? 'false' : 'true');
           portfolioToggle.querySelector('[data-portfolio-toggle-label]').textContent = isFeatured ? portfolioToggle.dataset.showAll : portfolioToggle.dataset.showFeatured;
           portfolioToggle.querySelector('i')?.classList.toggle('bi-arrow-up-left', !isFeatured);
@@ -342,7 +400,9 @@
   /**
    * Initiate Pure Counter
    */
-  new PureCounter();
+  if (typeof PureCounter !== 'undefined') {
+    new PureCounter();
+  }
 
   /**
    * Correct scrolling position upon page load for URLs containing hash links.

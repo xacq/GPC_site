@@ -379,9 +379,7 @@ $pageUrl = $isEnglish ? 'https://greenpc.dev/examples.php' : 'https://greenpc.de
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-
-  <link href="assets/css/main.css?v=20261111-15" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261207-5" rel="stylesheet">
 
   <style>
     .programming-page {
@@ -1690,6 +1688,8 @@ $pageUrl = $isEnglish ? 'https://greenpc.dev/examples.php' : 'https://greenpc.de
   $pageUsesSwiper = true;
   $pageUsesPhpEmailForm = false;
   $pageUsesPureCounter = false;
+  $pageUsesGlightbox = false;
+  $pageUsesIsotope = false;
   $footerLanguageUrl = $isEnglish ? 'programacion.php' : 'examples.php';
   include $isEnglish ? './assets/includes/footer.php' : './assets/includes/footer-es.php';
   ?>

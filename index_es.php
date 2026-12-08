@@ -79,7 +79,7 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=20261111-15" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261207-5" rel="stylesheet">
 
   <style>
     .index-page .main {
@@ -957,6 +957,15 @@
     <div class="site-scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
   </header>
 
+  <nav class="journey-rail" aria-label="Recorrido de la página" data-journey-rail>
+    <a href="#project-navigator" data-journey-link><span>01</span><em>Ruta</em></a>
+    <a href="#services" data-journey-link><span>02</span><em>Capacidades</em></a>
+    <a href="#portfolio" data-journey-link><span>03</span><em>Trabajo</em></a>
+    <a href="#pricing" data-journey-link><span>04</span><em>Precios</em></a>
+    <a href="#clients" data-journey-link><span>05</span><em>Tecnología</em></a>
+    <a href="#contact" data-journey-link><span>06</span><em>Contacto</em></a>
+  </nav>
+
   <main id="main-content" class="main" tabindex="-1">
 
     <!-- Sección Hero -->
@@ -1008,7 +1017,8 @@
     </section><!-- /Sección Hero -->
 
     <!-- Sección Navegador de Proyecto -->
-    <section id="project-navigator" class="project-navigator section" aria-labelledby="project-navigator-title">
+    <section id="project-navigator" class="project-navigator section" aria-labelledby="project-navigator-title" data-chapter="01">
+      <span class="section-chapter" aria-hidden="true"><strong>01</strong><i></i></span>
       <div class="container">
         <div class="project-navigator-shell" data-project-navigator data-aos="fade-up">
           <div class="project-navigator-intro">
@@ -1083,7 +1093,8 @@
     </section><!-- /Sección Navegador de Proyecto -->
 
     <!-- Sección de Servicios -->
-    <section id="services" class="services section">
+    <section id="services" class="services section" data-chapter="02">
+      <span class="section-chapter" aria-hidden="true"><strong>02</strong><i></i></span>
 
       <!-- Título de la Sección -->
       <div class="container section-title" data-aos="fade-up">
@@ -1150,7 +1161,8 @@
 
     </section><!-- /Sección de Servicios -->
 
-    <section id="pricing" class="pricing-showcase section">
+    <section id="pricing" class="pricing-showcase section" data-chapter="04">
+      <span class="section-chapter" aria-hidden="true"><strong>04</strong><i></i></span>
       <div class="container pricing-shell">
         <div class="pricing-intro" data-aos="fade-up">
           <span class="pricing-kicker"><i class="bi bi-compass"></i> Modelos de colaboración</span>
@@ -1222,7 +1234,8 @@
     </section>
 
     <!-- Sección de Portafolio -->
-    <section id="portfolio" class="portfolio section">
+    <section id="portfolio" class="portfolio section" data-chapter="03">
+      <span class="section-chapter" aria-hidden="true"><strong>03</strong><i></i></span>
 
       <!-- Título de la Sección -->
       <div class="container section-title" data-aos="fade-up">
@@ -1232,10 +1245,59 @@
 
       <div class="container">
 
-        <div class="isotope-layout" data-default-filter=".portfolio-featured" data-layout="masonry" data-sort="original-order">
+        <div class="portfolio-editorial" aria-label="Casos destacados de Green PC">
+          <article class="portfolio-story portfolio-story--lead" data-aos="fade-up">
+            <a class="portfolio-story__media" href="https://fasthome.ch/" target="_blank" rel="noopener" aria-label="Visitar Fast Home AG">
+              <img src="assets/img/masonry-portfolio/portfolio-fasthome.jpg" alt="Experiencia inmobiliaria de Fast Home AG" loading="lazy" decoding="async">
+              <span class="portfolio-story__index">01</span>
+            </a>
+            <div class="portfolio-story__content">
+              <div class="portfolio-story__meta"><span>Producto digital</span><span>Suiza</span></div>
+              <h3>Una búsqueda inmobiliaria convertida en experiencia de marca.</h3>
+              <p>Fast Home AG reúne descubrimiento, presentación de propiedades y conversión en una experiencia visual clara, rápida y diseñada para generar confianza.</p>
+              <ul class="portfolio-story__tags" aria-label="Capacidades utilizadas">
+                <li>UX inmobiliaria</li><li>Desarrollo web</li><li>Responsive</li>
+              </ul>
+              <a class="portfolio-story__link" href="https://fasthome.ch/" target="_blank" rel="noopener">Ver proyecto <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+          </article>
+
+          <article class="portfolio-story portfolio-story--compact" data-aos="fade-up" data-aos-delay="100">
+            <a class="portfolio-story__media" href="https://inmoseeker.com/" target="_blank" rel="noopener" aria-label="Visitar InmoSeeker">
+              <img src="assets/img/masonry-portfolio/portfolio-inmoseeker.jpg" alt="Plataforma operativa InmoSeeker" loading="lazy" decoding="async">
+              <span class="portfolio-story__index">02</span>
+            </a>
+            <div class="portfolio-story__content">
+              <div class="portfolio-story__meta"><span>Plataforma</span><span>Operaciones</span></div>
+              <h3>Solicitudes inmobiliarias organizadas en un solo flujo.</h3>
+              <p>Una plataforma enfocada en capturar, filtrar y convertir necesidades reales de compradores y arrendatarios.</p>
+              <a class="portfolio-story__link" href="https://inmoseeker.com/" target="_blank" rel="noopener">Explorar plataforma <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+          </article>
+
+          <article class="portfolio-story portfolio-story--compact portfolio-story--security" data-aos="fade-up" data-aos-delay="180">
+            <a class="portfolio-story__media" href="https://privacidad.vinesa.com.ec/" target="_blank" rel="noopener" aria-label="Visitar el ecosistema de privacidad">
+              <img src="assets/img/masonry-portfolio/portfolio-privacidad-vinesa.webp" alt="Ecosistema de portales de privacidad LOPDP" loading="lazy" decoding="async">
+              <span class="portfolio-story__index">03</span>
+            </a>
+            <div class="portfolio-story__content">
+              <div class="portfolio-story__meta"><span>Privacidad</span><span>LOPDP</span></div>
+              <h3>Un sistema replicable para ejercer derechos de datos.</h3>
+              <p>Portales de privacidad adaptados a cada marca para informar, presentar solicitudes y consultar su estado de manera segura.</p>
+              <a class="portfolio-story__link" href="https://privacidad.vinesa.com.ec/" target="_blank" rel="noopener">Ver implementación <i class="bi bi-arrow-up-right"></i></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="portfolio-archive-heading" data-aos="fade-up">
+          <div><span>ARCHIVO DE PROYECTOS</span><h3>Más trabajo, diferentes contextos.</h3></div>
+          <p>Explora lanzamientos recientes o filtra el archivo completo por capacidad.</p>
+        </div>
+
+        <div class="isotope-layout" data-default-filter=".portfolio-archive-preview" data-layout="masonry" data-sort="original-order">
 
           <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter=".portfolio-featured" class="filter-active">Destacados</li>
+            <li data-filter=".portfolio-archive-preview" class="filter-active">Recientes</li>
             <li data-filter="*">Todos</li>
             <li data-filter=".filter-software">Software</li>
             <li data-filter=".filter-ai">Inteligencia Artificial</li>
@@ -1255,7 +1317,7 @@
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item portfolio-featured filter-software filter-research">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item portfolio-featured portfolio-archive-preview filter-software filter-research">
               <img src="assets/img/masonry-portfolio/portfolio-oma-annis.jpg" class="img-fluid" alt="Sitio web del restaurante Oma Anni's" loading="lazy" decoding="async">
               <div class="portfolio-info">
                 <h4>Oma Anni's</h4>
@@ -1275,7 +1337,7 @@
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item portfolio-featured filter-software filter-research">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item portfolio-featured portfolio-archive-preview filter-software filter-research">
               <img src="assets/img/masonry-portfolio/portfolio-diehmension.jpg" class="img-fluid" alt="Sitio corporativo de diehm it-services" loading="lazy" decoding="async">
               <div class="portfolio-info">
                 <h4>diehm it-services</h4>
@@ -1285,7 +1347,7 @@
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item portfolio-featured filter-software filter-research">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item portfolio-featured portfolio-archive-preview filter-software filter-research">
               <img src="assets/img/masonry-portfolio/portfolio-beauty-palast.jpg" class="img-fluid" alt="Sitio web de Beauty Palast Visp" loading="lazy" decoding="async">
               <div class="portfolio-info">
                 <h4>Beauty Palast Visp</h4>
@@ -1295,7 +1357,7 @@
               </div>
             </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item portfolio-featured filter-software filter-research">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item portfolio-featured portfolio-archive-preview filter-software filter-research">
               <img src="assets/img/masonry-portfolio/portfolio-paola-alban.jpg" class="img-fluid" alt="Sitio de marca personal y educación inmobiliaria de Paola Alban" loading="lazy" decoding="async">
               <div class="portfolio-info">
                 <h4>Paola Albán</h4>
@@ -1477,7 +1539,8 @@
     </section><!-- /Sección de Portafolio -->
 
     <!-- Explorador de Tecnologías -->
-    <section id="clients" class="technology-explorer section" aria-labelledby="technology-title">
+    <section id="clients" class="technology-explorer section" aria-labelledby="technology-title" data-chapter="05">
+      <span class="section-chapter" aria-hidden="true"><strong>05</strong><i></i></span>
       <div class="container section-title" data-aos="fade-up">
         <h2>TECNOLOGÍA CON PROPÓSITO</h2>
         <p id="technology-title">El stack correcto para cada resultado</p>
@@ -1545,12 +1608,13 @@
     </section><!-- /Explorador de Tecnologías -->
 
 <!-- Call To Action Section -->
-<section id="contact" class="call-to-action section dark-background">
+<section id="contact" class="call-to-action section dark-background" data-chapter="06">
+  <span class="section-chapter" aria-hidden="true"><strong>06</strong><i></i></span>
 
   <img src="assets/img/cta-bg.jpg" alt="Fondo de la sección de contacto de Green PC" loading="lazy" decoding="async">
 
   <div class="container">
-    <div class="cta-panel cta-panel--focused" data-aos="zoom-in" data-aos-delay="100">
+    <div class="cta-panel cta-panel--focused">
       <div class="cta-final-grid">
         <div class="cta-final-copy">
           <span class="cta-kicker"><i class="bi bi-chat-square-dots"></i> Un próximo paso claro</span>
@@ -1856,5 +1920,7 @@
 $pageUsesSwiper = false;
 $pageUsesPhpEmailForm = false;
 $pageUsesPureCounter = false;
+$pageUsesGlightbox = true;
+$pageUsesIsotope = true;
 include_once './assets/includes/footer-es.php'; // Include the footer file
 ?>

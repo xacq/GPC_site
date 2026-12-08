@@ -75,15 +75,19 @@
 <?php if (!isset($pageUsesSwiper) || $pageUsesSwiper): ?>
 <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 <?php endif; ?>
+<?php if (!isset($pageUsesGlightbox) || $pageUsesGlightbox): ?>
 <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+<?php endif; ?>
+<?php if (!isset($pageUsesIsotope) || $pageUsesIsotope): ?>
 <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
 <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+<?php endif; ?>
 <?php if (!isset($pageUsesPureCounter) || $pageUsesPureCounter): ?>
 <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
 <?php endif; ?>
 
 <!-- Main JS File -->
-<script src="assets/js/main.js?v=20261111-10"></script>
+<script src="assets/js/main.js?v=20261207-5"></script>
 
 </body>
 
