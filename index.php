@@ -79,7 +79,7 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=20261208-11" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261208-22" rel="stylesheet">
 
   <style>
     .index-page .main {
@@ -1008,6 +1008,7 @@
               <div class="hero-system-atom" aria-hidden="true">
                 <span class="hero-atom-orbit hero-atom-orbit--one"><i></i></span>
                 <span class="hero-atom-orbit hero-atom-orbit--two"><i></i></span>
+                <span class="hero-atom-orbit hero-atom-orbit--three"><i></i></span>
               </div>
               <div class="hero-system-module hero-system-module--build"><span>01 · BUILD</span><strong>Digital products</strong><small>Architecture · UX · Code</small></div>
               <div class="hero-system-module hero-system-module--automate"><span>02 · AUTOMATE</span><strong>Applied AI</strong><small>Agents · Data · Workflows</small></div>
@@ -1104,7 +1105,6 @@
         <span class="services-aurora services-aurora--one"></span>
         <span class="services-aurora services-aurora--two"></span>
         <span class="services-aurora services-aurora--three"></span>
-        <span class="services-scan"></span>
         <span class="services-orbit services-orbit--one"></span>
         <span class="services-orbit services-orbit--two"></span>
         <i class="services-node services-node--one"></i>

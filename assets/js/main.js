@@ -343,6 +343,8 @@
     function activateTechnology(activeTab, moveFocus = false) {
       const technology = activeTab.dataset.technologyTab;
       currentIndex = tabs.indexOf(activeTab);
+      explorer.dataset.technologyActive = technology;
+      explorerSection.dataset.technologyActive = technology;
       tabs.forEach(tab => {
         const isActive = tab === activeTab;
         tab.classList.toggle('is-active', isActive);
