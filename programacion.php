@@ -354,7 +354,6 @@ $pageUrl = $isEnglish ? 'https://greenpc.dev/examples.php' : 'https://greenpc.de
   <link rel="alternate" hreflang="es" href="https://greenpc.dev/programacion.php">
   <link rel="alternate" hreflang="en" href="https://greenpc.dev/examples.php">
   <link rel="alternate" hreflang="x-default" href="https://greenpc.dev/examples.php">
-  <link rel="preload" as="image" href="assets/img/hero-bg.jpg" fetchpriority="high">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -379,7 +378,7 @@ $pageUrl = $isEnglish ? 'https://greenpc.dev/examples.php' : 'https://greenpc.de
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/css/main.css?v=20261208-22" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261209-26" rel="stylesheet">
 
   <style>
     .programming-page {
@@ -1473,6 +1472,226 @@ $pageUrl = $isEnglish ? 'https://greenpc.dev/examples.php' : 'https://greenpc.de
         animation: none !important;
       }
     }
+
+    /* ------------------------------------------------------------
+       Homepage design language: one continuous Green PC canvas
+       ------------------------------------------------------------ */
+    body.programming-page {
+      background-color: #061827;
+      background-image:
+        radial-gradient(circle, rgba(72, 223, 188, 0.34) 0 1px, transparent 1.55px),
+        radial-gradient(circle, rgba(62, 150, 224, 0.3) 0 1px, transparent 1.55px),
+        radial-gradient(circle at 13% 18%, rgba(34, 200, 184, 0.16), transparent 31%),
+        radial-gradient(circle at 86% 50%, rgba(52, 152, 219, 0.2), transparent 36%),
+        radial-gradient(circle at 34% 88%, rgba(0, 210, 106, 0.09), transparent 34%),
+        linear-gradient(145deg, #061827 0%, #07343a 48%, #0a2947 100%);
+      background-size: 38px 38px, 38px 38px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      background-position: 0 0, 19px 19px, 0 0, 0 0, 0 0, 0 0;
+      background-attachment: fixed;
+    }
+
+    .programming-page .program-hero,
+    .programming-page .examples-showcase,
+    .programming-page .footer.footer-modern {
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .programming-page .program-hero {
+      isolation: isolate;
+      min-height: 100svh;
+      padding: 170px 0 112px;
+    }
+
+    .programming-page .program-hero > img {
+      display: none;
+    }
+
+    .programming-page .program-hero::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background:
+        radial-gradient(circle at 73% 43%, rgba(82, 226, 198, 0.1), transparent 24%),
+        linear-gradient(90deg, rgba(6, 24, 39, 0.13), transparent 58%, rgba(6, 24, 39, 0.08));
+      pointer-events: none;
+    }
+
+    .programming-page .program-hero::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      right: -9vw;
+      top: 18%;
+      width: min(48vw, 720px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(130, 233, 210, 0.09);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 78px rgba(52, 152, 219, 0.018),
+        0 0 0 156px rgba(34, 200, 184, 0.014);
+      pointer-events: none;
+      animation: program-orbit-breathe 9s ease-in-out infinite alternate;
+    }
+
+    .programming-page .program-hero > .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .programming-page .program-hero__eyebrow {
+      border-color: rgba(130, 233, 210, 0.28);
+      background: rgba(34, 200, 184, 0.07);
+      color: #a9f6e5;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .programming-page .program-hero h1 {
+      max-width: 14ch;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      letter-spacing: -0.045em;
+    }
+
+    .programming-page .program-hero__actions .btn-primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, #6ee7d2, #6eb6fa);
+      color: #04111d;
+      font-weight: 800;
+    }
+
+    .programming-page .program-hero__actions .btn-primary:hover,
+    .programming-page .program-hero__actions .btn-primary:focus-visible {
+      color: #04111d;
+      transform: translateY(-3px);
+      box-shadow: 0 20px 42px rgba(74, 219, 202, 0.22);
+    }
+
+    .programming-page .program-stat {
+      border-color: rgba(130, 233, 210, 0.14);
+      background: linear-gradient(145deg, rgba(10, 37, 55, 0.72), rgba(7, 27, 44, 0.54));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    }
+
+    .programming-page .program-stat strong {
+      color: #87efd9;
+    }
+
+    .programming-page .program-hero__panel {
+      border-color: rgba(130, 233, 210, 0.2);
+      background:
+        radial-gradient(circle at 92% 8%, rgba(80, 224, 201, 0.13), transparent 31%),
+        linear-gradient(145deg, rgba(7, 29, 47, 0.91), rgba(7, 42, 53, 0.78));
+      box-shadow: 0 32px 86px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(14px);
+    }
+
+    .programming-page .program-hero__panel::before {
+      width: 230px;
+      height: 230px;
+      background: radial-gradient(circle, rgba(52, 152, 219, 0.16), rgba(34, 200, 184, 0.05) 46%, transparent 72%);
+    }
+
+    .programming-page .examples-showcase {
+      isolation: isolate;
+      padding: 104px 0 88px;
+    }
+
+    .programming-page .examples-showcase::before,
+    .programming-page .examples-showcase::after {
+      content: none;
+      display: none;
+    }
+
+    .programming-page .examples-showcase .section-chapter {
+      color: #82e9d2;
+    }
+
+    .programming-page .examples-showcase .section-title h2 {
+      color: #82e9d2;
+      font-weight: 700;
+    }
+
+    .programming-page .examples-showcase .section-title h2::after {
+      background: linear-gradient(90deg, #82e9d2, transparent);
+    }
+
+    .programming-page .examples-showcase .section-title p {
+      max-width: 900px;
+      color: #f4fbfd;
+    }
+
+    .programming-page .example-slide {
+      border-color: rgba(130, 233, 210, 0.2);
+      background:
+        radial-gradient(circle at 94% 8%, rgba(52, 152, 219, 0.12), transparent 30%),
+        linear-gradient(145deg, rgba(7, 28, 47, 0.94), rgba(8, 48, 57, 0.86));
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+    }
+
+    .programming-page .example-slide__visual {
+      background: #071c31;
+    }
+
+    .programming-page .example-slide__content h3 {
+      letter-spacing: -0.035em;
+    }
+
+    .programming-page .examples-swiper .examples-prev,
+    .programming-page .examples-swiper .examples-next {
+      border-color: rgba(130, 233, 210, 0.3);
+      background: rgba(5, 24, 39, 0.84);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+    }
+
+    .programming-page section.footer-modern__cta {
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    @keyframes program-orbit-breathe {
+      from { transform: scale(0.94); opacity: 0.56; }
+      to { transform: translate3d(-5%, 4%, 0) scale(1.06); opacity: 0.9; }
+    }
+
+    @media (max-width: 991px) {
+      .programming-page .program-hero {
+        padding: 138px 0 92px;
+      }
+
+      .programming-page .program-hero::after {
+        right: -34vw;
+        top: 38%;
+        width: 82vw;
+        opacity: 0.58;
+      }
+    }
+
+    @media (max-width: 575px) {
+      .programming-page .program-hero {
+        min-height: auto;
+        padding: 118px 0 76px;
+      }
+
+      .programming-page .program-hero h1 {
+        font-size: clamp(2.6rem, 13vw, 4rem);
+      }
+
+      .programming-page .examples-showcase {
+        padding: 78px 0 62px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .programming-page .program-hero::after {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
@@ -1577,8 +1796,7 @@ $pageUrl = $isEnglish ? 'https://greenpc.dev/examples.php' : 'https://greenpc.de
   </header>
 
   <main id="main-content" class="main" tabindex="-1">
-    <section id="hero" class="hero section dark-background program-hero">
-      <img src="assets/img/hero-bg.jpg" alt="<?= $isEnglish ? 'Technology background for the Green PC examples gallery' : 'Fondo tecnológico para la galería de ejemplos de Green PC'; ?>" width="1920" height="1280" data-aos="fade-in" fetchpriority="high" decoding="async">
+    <section id="hero" class="hero section dark-background program-hero" data-chapter="01">
       <div class="container">
         <div class="row align-items-center gy-5">
           <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
@@ -1588,7 +1806,7 @@ $pageUrl = $isEnglish ? 'https://greenpc.dev/examples.php' : 'https://greenpc.de
 
             <div class="program-hero__actions">
               <a class="btn btn-primary" href="#ejemplos"><i class="bi bi-play-circle"></i> <?= $isEnglish ? 'Browse examples' : 'Recorrer ejemplos'; ?></a>
-              <a class="btn btn-outline-light" href="https://wa.link/hczezg" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> <?= $isEnglish ? 'Discuss scope' : 'Solicitar alcance'; ?></a>
+              <a class="btn btn-outline-light" href="https://wa.me/593992542734" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> <?= $isEnglish ? 'Discuss scope' : 'Solicitar alcance'; ?></a>
             </div>
 
             <div class="program-hero__stats">
@@ -1623,7 +1841,8 @@ $pageUrl = $isEnglish ? 'https://greenpc.dev/examples.php' : 'https://greenpc.de
       </div>
     </section>
 
-    <section id="ejemplos" class="section examples-showcase">
+    <section id="ejemplos" class="section examples-showcase" data-chapter="02">
+      <span class="section-chapter" aria-hidden="true"><strong>02</strong><i></i></span>
       <div class="container section-title" data-aos="fade-up">
         <h2><?= $isEnglish ? 'Examples' : 'Ejemplos'; ?></h2>
         <p><?= $isEnglish ? 'Browse every available mockup and demo' : 'Recorre todos los mockups y demos disponibles'; ?></p>

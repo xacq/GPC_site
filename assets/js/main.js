@@ -369,8 +369,8 @@
     }
 
     function resumeTechnology(reason) {
-      pauseReasons.delete(reason);
-      scheduleTechnologyChange();
+      const wasPausedForReason = pauseReasons.delete(reason);
+      if (wasPausedForReason) scheduleTechnologyChange();
     }
 
     tabs.forEach((tab, index) => {
@@ -387,9 +387,9 @@
       });
     });
 
-    explorer.addEventListener('mouseenter', () => pauseTechnology('pointer'));
-    explorer.addEventListener('mouseleave', () => resumeTechnology('pointer'));
-    explorer.addEventListener('focusin', () => pauseTechnology('focus'));
+    explorer.addEventListener('focusin', event => {
+      if (event.target.matches(':focus-visible')) pauseTechnology('focus');
+    });
     explorer.addEventListener('focusout', event => {
       if (!explorer.contains(event.relatedTarget)) resumeTechnology('focus');
     });
@@ -419,6 +419,81 @@
     window.addEventListener('resize', requestTechnologyVisibilitySync, { passive: true });
     activateTechnologyByIndex(currentIndex);
   });
+
+  /**
+   * Lightweight 3D parallax for the spherical core in chapter 06.
+   */
+  const contactVisualSection = document.querySelector('.call-to-action');
+  const contactVisual = contactVisualSection?.querySelector('.cta-visual');
+  const contactVisualCore = contactVisual?.querySelector('.cta-visual-core');
+  const canUseCoreParallax = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (contactVisualSection && contactVisual && contactVisualCore && canUseCoreParallax) {
+    let coreFrame = null;
+    let corePointerX = 0;
+    let corePointerY = 0;
+
+    function renderCoreParallax() {
+      contactVisualCore.style.setProperty('--core-shift-x', `${corePointerX * 10}px`);
+      contactVisualCore.style.setProperty('--core-shift-y', `${corePointerY * 8}px`);
+      contactVisualCore.style.setProperty('--core-rotate-x', `${corePointerY * -9}deg`);
+      contactVisualCore.style.setProperty('--core-rotate-y', `${corePointerX * 11}deg`);
+      coreFrame = null;
+    }
+
+    contactVisualSection.addEventListener('pointermove', event => {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      const bounds = contactVisualSection.getBoundingClientRect();
+      corePointerX = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2));
+      corePointerY = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2));
+      contactVisual.classList.add('is-core-active');
+      if (coreFrame === null) coreFrame = window.requestAnimationFrame(renderCoreParallax);
+    }, { passive: true });
+
+    contactVisualSection.addEventListener('pointerleave', () => {
+      corePointerX = 0;
+      corePointerY = 0;
+      contactVisual.classList.remove('is-core-active');
+      if (coreFrame === null) coreFrame = window.requestAnimationFrame(renderCoreParallax);
+    });
+  }
+
+  /**
+   * Matching 3D parallax for the GPC sphere in the hero system visual.
+   */
+  const heroSystemVisual = document.querySelector('.hero-system-visual');
+  const heroSystemCore = heroSystemVisual?.querySelector('.hero-system-core');
+
+  if (heroSystemVisual && heroSystemCore && canUseCoreParallax) {
+    let heroCoreFrame = null;
+    let heroCorePointerX = 0;
+    let heroCorePointerY = 0;
+
+    function renderHeroCoreParallax() {
+      heroSystemCore.style.setProperty('--hero-core-shift-x', `${heroCorePointerX * 8}px`);
+      heroSystemCore.style.setProperty('--hero-core-shift-y', `${heroCorePointerY * 7}px`);
+      heroSystemCore.style.setProperty('--hero-core-rotate-x', `${heroCorePointerY * -8}deg`);
+      heroSystemCore.style.setProperty('--hero-core-rotate-y', `${heroCorePointerX * 10}deg`);
+      heroCoreFrame = null;
+    }
+
+    heroSystemVisual.addEventListener('pointermove', event => {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      const bounds = heroSystemVisual.getBoundingClientRect();
+      heroCorePointerX = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2));
+      heroCorePointerY = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2));
+      heroSystemVisual.classList.add('is-core-active');
+      if (heroCoreFrame === null) heroCoreFrame = window.requestAnimationFrame(renderHeroCoreParallax);
+    }, { passive: true });
+
+    heroSystemVisual.addEventListener('pointerleave', () => {
+      heroCorePointerX = 0;
+      heroCorePointerY = 0;
+      heroSystemVisual.classList.remove('is-core-active');
+      if (heroCoreFrame === null) heroCoreFrame = window.requestAnimationFrame(renderHeroCoreParallax);
+    });
+  }
 
   /**
    * Apply .scrolled class to the body as the page is scrolled down
@@ -521,15 +596,35 @@
   /**
    * Animation on scroll function and init
    */
+  function revealAosFallback() {
+    document.documentElement.classList.add('aos-fallback');
+  }
+
   function aosInit() {
+    if (typeof window.AOS === 'undefined') {
+      revealAosFallback();
+      return;
+    }
+
+    document.documentElement.classList.remove('aos-fallback');
     AOS.init({
-      duration: 800,
+      duration: 520,
       easing: 'ease-in-out',
+      offset: 60,
       once: true,
       mirror: false
     });
   }
-  window.addEventListener('load', aosInit);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', aosInit, { once: true });
+  } else {
+    aosInit();
+  }
+
+  window.addEventListener('load', () => {
+    if (typeof window.AOS !== 'undefined') window.AOS.refreshHard();
+  }, { once: true });
 
   /**
    * Init swiper sliders
@@ -578,6 +673,10 @@
         sortBy: sort
       });
 
+      window.requestAnimationFrame(() => {
+        if (typeof window.AOS !== 'undefined') window.AOS.refreshHard();
+      });
+
       if (portfolioToggle) {
         const toggleLabel = portfolioToggle.querySelector('[data-portfolio-toggle-label]');
 
@@ -609,9 +708,7 @@
         initIsotope.arrange({
           filter: this.getAttribute('data-filter')
         });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
+        if (typeof window.AOS !== 'undefined') window.AOS.refreshHard();
 
         if (portfolioToggle) {
           const isFeatured = this.getAttribute('data-filter') === defaultFilter;

@@ -43,7 +43,7 @@
     "areaServed": "Worldwide",
     "address": {"@type": "PostalAddress", "addressLocality": "Cuenca", "addressCountry": "EC"},
     "email": "info@greenpc.dev",
-    "telephone": "+593998784470",
+    "telephone": "+593992542734",
     "availableLanguage": ["English", "Spanish"],
     "sameAs": [
       "https://www.facebook.com/greenpcecuador/",
@@ -79,7 +79,7 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=20261208-22" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261209-26" rel="stylesheet">
 
   <style>
     .index-page .main {
@@ -830,7 +830,7 @@
 	  <div class="gpc-popup-box">
 	    <button class="gpc-popup-close" onclick="cerrarPopupVacacionales()">×</button>
 	
-	    <a href="https://wa.me/593998784470" target="_blank" rel="noopener">
+	    <a href="https://wa.me/593992542734" target="_blank" rel="noopener">
 	      <img 
 	        src="./assets/img/vaca.png" 
 	        alt="Vacacionales de Programación Green PC"
@@ -1180,6 +1180,7 @@
 
     <section id="pricing" class="pricing-showcase section" data-chapter="04">
       <span class="section-chapter" aria-hidden="true"><strong>04</strong><i></i></span>
+      <span class="section-left-motion section-left-motion--pricing" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
       <div class="container pricing-shell">
         <div class="pricing-intro" data-aos="fade-up">
           <span class="pricing-kicker"><i class="bi bi-compass"></i> Engagement models</span>
@@ -1559,6 +1560,7 @@
 <!-- Technology Explorer -->
 <section id="clients" class="technology-explorer section" aria-labelledby="technology-title" data-chapter="05">
   <span class="section-chapter" aria-hidden="true"><strong>05</strong><i></i></span>
+  <span class="section-left-motion section-left-motion--technology" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
   <div class="container section-title">
     <h2>TECHNOLOGY, WITH A REASON</h2>
     <p id="technology-title">The right stack for each outcome</p>
@@ -1646,7 +1648,7 @@
           <p>Tell us what needs attention and start a direct conversation with our team.</p>
           <div class="cta-actions">
             <a class="cta-btn cta-btn-primary" href="mailto:info@greenpc.dev?subject=Project%20discovery%20with%20Green%20PC"><i class="bi bi-envelope"></i> Start by email</a>
-            <a class="cta-btn cta-btn-secondary" href="https://wa.me/593998784470?text=Hello%20Green%20PC%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Talk on WhatsApp</a>
+            <a class="cta-btn cta-btn-secondary" href="https://wa.me/593992542734?text=Hello%20Green%20PC%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Talk on WhatsApp</a>
           </div>
           <p class="cta-email-note">Prefer email? <a href="mailto:info@greenpc.dev?subject=Project%20discovery%20with%20Green%20PC">info@greenpc.dev</a></p>
         </div>
@@ -1714,7 +1716,7 @@
         </div>
         <div class="modal-footer service-modal-footer">
           
-          <a href="https://wa.link/hczezg" class="btn service-modal-btn" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Contact Us</a>
+          <a href="https://wa.me/593992542734" class="btn service-modal-btn" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Contact Us</a>
         </div>
       </div>
     </div>
@@ -1758,7 +1760,7 @@
         </div>
         <div class="modal-footer service-modal-footer">
           
-          <a href="https://wa.link/hczezg" class="btn service-modal-btn" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Contact Us</a>
+          <a href="https://wa.me/593992542734" class="btn service-modal-btn" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Contact Us</a>
         </div>
       </div>
     </div>
@@ -1803,7 +1805,7 @@
         </div>
         <div class="modal-footer service-modal-footer">
           
-          <a href="https://wa.link/hczezg" class="btn service-modal-btn" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Contact Us</a>
+          <a href="https://wa.me/593992542734" class="btn service-modal-btn" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Contact Us</a>
         </div>
       </div>
     </div>
@@ -1847,7 +1849,7 @@
         </div>
         <div class="modal-footer service-modal-footer">
           
-          <a href="https://wa.link/hczezg" class="btn service-modal-btn" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Contact Us</a>
+          <a href="https://wa.me/593992542734" class="btn service-modal-btn" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Contact Us</a>
         </div>
       </div>
     </div>
@@ -1891,7 +1893,7 @@
         </div>
         <div class="modal-footer service-modal-footer">
           
-          <a href="https://wa.link/hczezg" class="btn service-modal-btn" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Contact Us</a>
+          <a href="https://wa.me/593992542734" class="btn service-modal-btn" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Contact Us</a>
         </div>
       </div>
     </div>
@@ -1935,7 +1937,7 @@
         </div>
 
         <div class="modal-footer service-modal-footer">
-          <a href="https://wa.link/hczezg" class="btn service-modal-btn" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Contact Us</a>
+          <a href="https://wa.me/593992542734" class="btn service-modal-btn" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Contact Us</a>
         </div>
 
       </div>

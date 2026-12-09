@@ -42,16 +42,16 @@
         <h3>Conversemos</h3>
         <p>Cuéntanos qué necesitas construir, automatizar o proteger.</p>
         <a href="mailto:info@greenpc.dev?subject=Consulta%20de%20proyecto%20para%20Green%20PC"><i class="bi bi-envelope"></i><span><small>Correo</small>info@greenpc.dev</span></a>
-        <a href="https://wa.me/593998784470?text=Hola%20Green%20PC%2C%20quiero%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i><span><small>WhatsApp</small>+593 998 784 470</span></a>
+        <a href="https://wa.me/593992542734?text=Hola%20Green%20PC%2C%20quiero%20conversar%20sobre%20un%20proyecto." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i><span><small>WhatsApp</small>+593 992 542 734</span></a>
       </div>
     </div>
 
     <div class="footer-modern__bottom">
       <p>© <?= date('Y'); ?> Green PC. Todos los derechos reservados.</p>
       <nav aria-label="Enlaces legales">
-        <a href="../system/politicasprivacidad.php">Privacidad</a>
-        <a href="mailto:info@greenpc.dev?subject=Solicitud%20de%20Terminos%20y%20Condiciones">Términos</a>
-        <a href="../404.php?lang=es">Ayuda del sitio</a>
+        <a href="../system/politicasprivacidad.php?lang=es">Privacidad</a>
+        <a href="../system/terminos.php?lang=es">Términos</a>
+        <a href="../system/ayuda.php?lang=es">Ayuda del sitio</a>
       </nav>
       <a class="footer-modern__language" href="../index.php"><i class="bi bi-translate"></i> English</a>
     </div>

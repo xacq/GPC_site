@@ -41,16 +41,16 @@
         <h3>Let’s talk</h3>
         <p>Tell us what needs to be built, automated or protected.</p>
         <a href="mailto:info@greenpc.dev?subject=Project%20inquiry%20for%20Green%20PC"><i class="bi bi-envelope"></i><span><small>Email</small>info@greenpc.dev</span></a>
-        <a href="https://wa.me/593998784470?text=Hello%20Green%20PC%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i><span><small>WhatsApp</small>+593 998 784 470</span></a>
+        <a href="https://wa.me/593992542734?text=Hello%20Green%20PC%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i><span><small>WhatsApp</small>+593 992 542 734</span></a>
       </div>
     </div>
 
     <div class="footer-modern__bottom">
       <p>© <?= date('Y'); ?> Green PC. All rights reserved.</p>
       <nav aria-label="Legal links">
-        <a href="system/politicasprivacidad.php">Privacy</a>
-        <a href="mailto:info@greenpc.dev?subject=Terms%20and%20Conditions%20Request">Terms</a>
-        <a href="404.php?lang=en">Site help</a>
+        <a href="system/politicasprivacidad.php?lang=en">Privacy</a>
+        <a href="system/terminos.php?lang=en">Terms</a>
+        <a href="system/ayuda.php?lang=en">Site help</a>
       </nav>
       <a class="footer-modern__language" href="<?= htmlspecialchars($footerLanguageUrl ?? 'index_es.php', ENT_QUOTES, 'UTF-8'); ?>"><i class="bi bi-translate"></i> Español</a>
     </div>
@@ -87,7 +87,7 @@
 <?php endif; ?>
 
 <!-- Main JS File -->
-<script src="assets/js/main.js?v=20261208-9"></script>
+<script src="assets/js/main.js?v=20261209-12"></script>
 
 </body>
 
