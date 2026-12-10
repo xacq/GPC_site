@@ -79,7 +79,7 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=20261209-26" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261210-35" rel="stylesheet">
 
   <style>
     .index-page .main {
@@ -1121,6 +1121,13 @@
 
       <div class="container">
 
+        <p class="capability-interaction-hint" id="capability-interaction-hint">
+          <i class="bi bi-mouse2" aria-hidden="true"></i>
+          <span class="capability-hint-hover">Mantén el cursor un momento sobre una opción para ver sus detalles.</span>
+          <span class="capability-hint-touch">Toca una opción para ver sus detalles.</span>
+          <small>También puedes hacer clic.</small>
+        </p>
+
         <div class="capabilities-grid">
           <article class="capability-card capability-card--development" data-aos="fade-up" data-aos-delay="100">
             <div class="capability-number">01</div>
@@ -1133,7 +1140,7 @@
               <li><i class="bi bi-check2"></i> UX de producto, arquitectura e integraciones</li>
               <li><i class="bi bi-check2"></i> Modernización y entrega escalable</li>
             </ul>
-            <div class="capability-actions" aria-label="Detalles de ingeniería de software">
+            <div class="capability-actions" aria-label="Detalles de ingeniería de software" aria-describedby="capability-interaction-hint">
               <button type="button" data-bs-toggle="modal" data-bs-target="#modalDesarrolloWeb">Plataformas web</button>
               <button type="button" data-bs-toggle="modal" data-bs-target="#modalDisenoUX">UX de producto</button>
               <button type="button" data-bs-toggle="modal" data-bs-target="#modalAppsMoviles">Apps móviles</button>
@@ -1151,7 +1158,7 @@
               <li><i class="bi bi-check2"></i> Procesamiento y clasificación documental</li>
               <li><i class="bi bi-check2"></i> Investigación, prototipos e integración de IA</li>
             </ul>
-            <div class="capability-actions" aria-label="Detalles de inteligencia artificial">
+            <div class="capability-actions" aria-label="Detalles de inteligencia artificial" aria-describedby="capability-interaction-hint">
               <button type="button" data-bs-toggle="modal" data-bs-target="#modalAutomatizacion">Automatización con IA</button>
               <button type="button" data-bs-toggle="modal" data-bs-target="#modalInvestigacion">Investigación</button>
             </div>
@@ -1168,7 +1175,7 @@
               <li><i class="bi bi-check2"></i> Hardening y reducción de riesgos</li>
               <li><i class="bi bi-check2"></i> Apoyo en privacidad y cumplimiento</li>
             </ul>
-            <div class="capability-actions" aria-label="Detalles de ciberseguridad">
+            <div class="capability-actions" aria-label="Detalles de ciberseguridad" aria-describedby="capability-interaction-hint">
               <button type="button" data-bs-toggle="modal" data-bs-target="#modalCiberseguridad">Servicios de seguridad</button>
             </div>
           </article>
@@ -1189,7 +1196,7 @@
         </div>
 
         <div class="pricing-grid">
-          <article class="pricing-card" data-aos="fade-up" data-aos-delay="50">
+          <article class="pricing-card pricing-card--development" data-aos="fade-up" data-aos-delay="50">
             <div class="pricing-topline">
               <span class="pricing-icon"><i class="bi bi-code-square"></i></span>
               <span class="pricing-tag">Desarrollo</span>
@@ -1198,7 +1205,7 @@
             <p>Para sitios a medida, sistemas internos, portales y productos digitales que necesitan una base técnica confiable.</p>
             <div class="pricing-base">
               <span class="pricing-base-label">Alcance inicial desde</span>
-              <div class="pricing-amount"><strong>800 USD</strong><span>definido tras el diagnóstico</span></div>
+              <div class="pricing-amount"><strong>200 USD</strong><span>alcance base</span></div>
             </div>
             <ul class="pricing-list">
               <li><i class="bi bi-check2-circle"></i><span>Descubrimiento de flujos y arquitectura técnica.</span></li>
@@ -1216,7 +1223,7 @@
             <p>Para equipos que quieren validar un caso de uso útil antes de comprometerse con una transformación más amplia.</p>
             <div class="pricing-base">
               <span class="pricing-base-label">Alcance inicial desde</span>
-              <div class="pricing-amount"><strong>500 USD</strong><span>piloto funcional</span></div>
+              <div class="pricing-amount"><strong>300 USD</strong><span>piloto base con IA</span></div>
             </div>
             <ul class="pricing-list">
               <li><i class="bi bi-check2-circle"></i><span>Definición del caso de uso y revisión de datos.</span></li>
@@ -1225,7 +1232,7 @@
             </ul>
           </article>
 
-          <article class="pricing-card" data-aos="fade-up" data-aos-delay="190">
+          <article class="pricing-card pricing-card--security" data-aos="fade-up" data-aos-delay="190">
             <div class="pricing-topline">
               <span class="pricing-icon"><i class="bi bi-shield-check"></i></span>
               <span class="pricing-tag">Ciberseguridad</span>
@@ -1233,8 +1240,8 @@
             <h3>Revisión de seguridad de aplicaciones</h3>
             <p>Para organizaciones que necesitan revisar una aplicación, configuración o despliegue antes de definir el trabajo de remediación.</p>
             <div class="pricing-base">
-              <span class="pricing-base-label">Cotización</span>
-              <div class="pricing-amount"><strong>A medida</strong><span>según sistemas y riesgo</span></div>
+              <span class="pricing-base-label">Análisis y solución desde</span>
+              <div class="pricing-amount"><strong>350 USD</strong><span>alcance base de seguridad</span></div>
             </div>
             <ul class="pricing-list">
               <li><i class="bi bi-check2-circle"></i><span>Revisión de superficie y configuración de la aplicación.</span></li>
@@ -1244,16 +1251,13 @@
           </article>
         </div>
 
-        <div class="pricing-contact-bar" data-aos="fade-up">
-          <p><strong>Cada colaboración comienza con diagnóstico.</strong> El precio final refleja integraciones, sensibilidad de datos, infraestructura y plazo de entrega.</p>
-          <a href="#contact">Hablemos de tu proyecto <i class="bi bi-arrow-right"></i></a>
-        </div>
       </div>
     </section>
 
     <!-- Sección de Portafolio -->
     <section id="portfolio" class="portfolio section" data-chapter="03">
       <span class="section-chapter" aria-hidden="true"><strong>03</strong><i></i></span>
+      <span class="portfolio-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
 
       <!-- Título de la Sección -->
       <div class="container section-title">

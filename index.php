@@ -79,7 +79,7 @@
   <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css?v=20261209-26" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261210-35" rel="stylesheet">
 
   <style>
     .index-page .main {
@@ -1121,6 +1121,13 @@
 
       <div class="container">
 
+        <p class="capability-interaction-hint" id="capability-interaction-hint">
+          <i class="bi bi-mouse2" aria-hidden="true"></i>
+          <span class="capability-hint-hover">Keep the pointer briefly over an option to preview its details.</span>
+          <span class="capability-hint-touch">Tap an option to view its details.</span>
+          <small>Click also works.</small>
+        </p>
+
         <div class="capabilities-grid">
           <article class="capability-card capability-card--development" data-aos="fade-up" data-aos-delay="100">
             <div class="capability-number">01</div>
@@ -1133,7 +1140,7 @@
               <li><i class="bi bi-check2"></i> Product UX, architecture and integrations</li>
               <li><i class="bi bi-check2"></i> Modernization and scalable delivery</li>
             </ul>
-            <div class="capability-actions" aria-label="Software engineering details">
+            <div class="capability-actions" aria-label="Software engineering details" aria-describedby="capability-interaction-hint">
               <button type="button" data-bs-toggle="modal" data-bs-target="#modalWebDev">Web platforms</button>
               <button type="button" data-bs-toggle="modal" data-bs-target="#modalUXDesign">Product UX</button>
               <button type="button" data-bs-toggle="modal" data-bs-target="#modalMobileApps">Mobile apps</button>
@@ -1151,7 +1158,7 @@
               <li><i class="bi bi-check2"></i> Document processing and classification</li>
               <li><i class="bi bi-check2"></i> Research, prototypes and AI integration</li>
             </ul>
-            <div class="capability-actions" aria-label="Artificial intelligence details">
+            <div class="capability-actions" aria-label="Artificial intelligence details" aria-describedby="capability-interaction-hint">
               <button type="button" data-bs-toggle="modal" data-bs-target="#modalAutomation">AI automation</button>
               <button type="button" data-bs-toggle="modal" data-bs-target="#modalResearch">Research</button>
             </div>
@@ -1168,7 +1175,7 @@
               <li><i class="bi bi-check2"></i> Hardening and risk reduction</li>
               <li><i class="bi bi-check2"></i> Privacy and compliance support</li>
             </ul>
-            <div class="capability-actions" aria-label="Cybersecurity details">
+            <div class="capability-actions" aria-label="Cybersecurity details" aria-describedby="capability-interaction-hint">
               <button type="button" data-bs-toggle="modal" data-bs-target="#modalCybersecurity">Security services</button>
             </div>
           </article>
@@ -1189,7 +1196,7 @@
         </div>
 
         <div class="pricing-grid">
-          <article class="pricing-card" data-aos="fade-up" data-aos-delay="50">
+          <article class="pricing-card pricing-card--development" data-aos="fade-up" data-aos-delay="50">
             <div class="pricing-topline">
               <span class="pricing-icon"><i class="bi bi-code-square"></i></span>
               <span class="pricing-tag">Development</span>
@@ -1198,7 +1205,7 @@
             <p>For custom websites, internal systems, portals and digital products that need a reliable technical foundation.</p>
             <div class="pricing-base">
               <span class="pricing-base-label">Initial scope from</span>
-              <div class="pricing-amount"><strong>800 USD</strong><span>defined after discovery</span></div>
+              <div class="pricing-amount"><strong>200 USD</strong><span>base engagement</span></div>
             </div>
             <ul class="pricing-list">
               <li><i class="bi bi-check2-circle"></i><span>Workflow discovery and technical architecture.</span></li>
@@ -1216,7 +1223,7 @@
             <p>For teams that want to validate one useful AI use case before committing to a broader transformation.</p>
             <div class="pricing-base">
               <span class="pricing-base-label">Initial scope from</span>
-              <div class="pricing-amount"><strong>500 USD</strong><span>pilot engagement</span></div>
+              <div class="pricing-amount"><strong>300 USD</strong><span>base AI pilot</span></div>
             </div>
             <ul class="pricing-list">
               <li><i class="bi bi-check2-circle"></i><span>Use-case definition and data readiness review.</span></li>
@@ -1225,7 +1232,7 @@
             </ul>
           </article>
 
-          <article class="pricing-card" data-aos="fade-up" data-aos-delay="190">
+          <article class="pricing-card pricing-card--security" data-aos="fade-up" data-aos-delay="190">
             <div class="pricing-topline">
               <span class="pricing-icon"><i class="bi bi-shield-check"></i></span>
               <span class="pricing-tag">Cybersecurity</span>
@@ -1233,8 +1240,8 @@
             <h3>Application security review</h3>
             <p>For organizations that need a focused review of an application, configuration or deployment before defining remediation work.</p>
             <div class="pricing-base">
-              <span class="pricing-base-label">Quote</span>
-              <div class="pricing-amount"><strong>Tailored</strong><span>to systems and risk</span></div>
+              <span class="pricing-base-label">Analysis and solution from</span>
+              <div class="pricing-amount"><strong>350 USD</strong><span>base security scope</span></div>
             </div>
             <ul class="pricing-list">
               <li><i class="bi bi-check2-circle"></i><span>Application surface and configuration review.</span></li>
@@ -1244,10 +1251,6 @@
           </article>
         </div>
 
-        <div class="pricing-contact-bar" data-aos="fade-up">
-          <p><strong>Every engagement starts with discovery.</strong> Final pricing reflects integrations, data sensitivity, infrastructure and delivery timeline.</p>
-          <a href="#contact">Discuss your project <i class="bi bi-arrow-right"></i></a>
-        </div>
       </div>
     </section>
 
@@ -1255,6 +1258,7 @@
     <!-- Portfolio Section -->
     <section id="portfolio" class="portfolio section" data-chapter="03">
       <span class="section-chapter" aria-hidden="true"><strong>03</strong><i></i></span>
+      <span class="portfolio-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">

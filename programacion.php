@@ -378,7 +378,7 @@ $pageUrl = $isEnglish ? 'https://greenpc.dev/examples.php' : 'https://greenpc.de
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
   <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/css/main.css?v=20261209-26" rel="stylesheet">
+  <link href="assets/css/main.css?v=20261210-35" rel="stylesheet">
 
   <style>
     .programming-page {

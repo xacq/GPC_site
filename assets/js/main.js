@@ -38,6 +38,8 @@
     let currentIndex = Math.max(tabs.findIndex(tab => tab.classList.contains('is-active')), 0);
     let progressAnimation = null;
     let routeTimer = null;
+    let routeTransitionTimer = null;
+    let routeReady = false;
     let manuallyPaused = reducedMotion;
 
     function formatRouteNumber(value) {
@@ -71,6 +73,11 @@
 
     function startProgress() {
       cancelProgress();
+
+      if (routeTransitionTimer) {
+        updateToggleButton();
+        return;
+      }
 
       if (autoplayIsPaused()) {
         if (progress) progress.style.transform = reducedMotion ? 'scaleX(1)' : 'scaleX(0)';
@@ -110,7 +117,11 @@
     }
 
     function resumeProgress(reason) {
-      pauseReasons.delete(reason);
+      const wasPausedForReason = pauseReasons.delete(reason);
+      if (!wasPausedForReason) {
+        updateToggleButton();
+        return;
+      }
       if (autoplayIsPaused()) {
         updateToggleButton();
         return;
@@ -126,7 +137,24 @@
 
     function activateRoute(activeTab, moveFocus = false, announce = false) {
       const route = activeTab.dataset.routeTab;
-      currentIndex = tabs.indexOf(activeTab);
+      const nextIndex = tabs.indexOf(activeTab);
+      const currentPanel = panels[currentIndex];
+      const nextPanel = panels.find(panel => panel.dataset.routePanel === route);
+      const shouldAnimate = routeReady && !reducedMotion && currentPanel && nextPanel && currentPanel !== nextPanel;
+
+      if (routeTransitionTimer && currentPanel === nextPanel) {
+        if (moveFocus) activeTab.focus();
+        return;
+      }
+
+      cancelProgress();
+      if (routeTransitionTimer) {
+        window.clearTimeout(routeTransitionTimer);
+        routeTransitionTimer = null;
+      }
+
+      panels.forEach(panel => panel.classList.remove('is-route-entering', 'is-route-leaving'));
+      currentIndex = nextIndex;
 
       tabs.forEach(tab => {
         const isActive = tab === activeTab;
@@ -135,15 +163,36 @@
         tab.tabIndex = isActive ? 0 : -1;
       });
 
-      panels.forEach(panel => {
-        panel.hidden = panel.dataset.routePanel !== route;
-      });
+      if (shouldAnimate) {
+        panels.forEach(panel => {
+          panel.hidden = panel !== currentPanel && panel !== nextPanel;
+        });
+        currentPanel.hidden = false;
+        nextPanel.hidden = false;
+        currentPanel.classList.add('is-route-leaving');
+        nextPanel.classList.add('is-route-entering');
+
+        routeTransitionTimer = window.setTimeout(() => {
+          panels.forEach(panel => {
+            const isActivePanel = panel === nextPanel;
+            panel.hidden = !isActivePanel;
+            panel.classList.remove('is-route-entering', 'is-route-leaving');
+          });
+          routeTransitionTimer = null;
+          startProgress();
+        }, 540);
+      } else {
+        panels.forEach(panel => {
+          panel.hidden = panel !== nextPanel;
+        });
+        routeReady = true;
+      }
 
       if (counter) counter.textContent = `${formatRouteNumber(currentIndex + 1)} / ${formatRouteNumber(tabs.length)}`;
       if (routeContent) routeContent.setAttribute('aria-live', announce ? 'polite' : 'off');
 
       if (moveFocus) activeTab.focus();
-      startProgress();
+      if (!shouldAnimate) startProgress();
     }
 
     function activateRouteByIndex(index, moveFocus = false, announce = false) {
@@ -181,9 +230,9 @@
       updateToggleButton();
     });
 
-    navigator.addEventListener('mouseenter', () => pauseProgress('pointer'));
-    navigator.addEventListener('mouseleave', () => resumeProgress('pointer'));
-    navigator.addEventListener('focusin', () => pauseProgress('focus'));
+    navigator.addEventListener('focusin', event => {
+      if (event.target.matches(':focus-visible')) pauseProgress('focus');
+    });
     navigator.addEventListener('focusout', event => {
       if (!navigator.contains(event.relatedTarget)) resumeProgress('focus');
     });
@@ -492,6 +541,45 @@
       heroCorePointerY = 0;
       heroSystemVisual.classList.remove('is-core-active');
       if (heroCoreFrame === null) heroCoreFrame = window.requestAnimationFrame(renderHeroCoreParallax);
+    });
+  }
+
+  /**
+   * Desktop hover intent for the capability modal triggers in chapter 02.
+   * Click, keyboard and touch keep Bootstrap's native behavior.
+   */
+  const canHoverCapabilityModals = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canHoverCapabilityModals && window.bootstrap?.Modal) {
+    document.querySelectorAll('.capability-actions [data-bs-toggle="modal"]').forEach(trigger => {
+      let hoverIntentTimer = null;
+
+      function cancelHoverIntent() {
+        if (hoverIntentTimer) {
+          window.clearTimeout(hoverIntentTimer);
+          hoverIntentTimer = null;
+        }
+        trigger.classList.remove('is-hover-pending');
+      }
+
+      trigger.addEventListener('pointerenter', () => {
+        if (document.querySelector('.modal.show')) return;
+        cancelHoverIntent();
+        trigger.classList.add('is-hover-pending');
+        hoverIntentTimer = window.setTimeout(() => {
+          hoverIntentTimer = null;
+          trigger.classList.remove('is-hover-pending');
+          const modalElement = document.querySelector(trigger.dataset.bsTarget);
+          if (!modalElement || document.querySelector('.modal.show')) return;
+          window.bootstrap.Modal.getOrCreateInstance(modalElement).show();
+        }, 420);
+      });
+
+      trigger.addEventListener('pointerleave', cancelHoverIntent);
+      trigger.addEventListener('pointercancel', cancelHoverIntent);
+      trigger.addEventListener('click', cancelHoverIntent);
+      window.addEventListener('blur', cancelHoverIntent);
     });
   }
 
